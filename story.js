@@ -105,7 +105,7 @@ function capture(px, py, pz, lx, ly, lz) {
 // ---- the big screen: our 2027 manifestation list
 function screen(draw) {
   const { g, t } = W.film, w = 960, h = 580, r = g.createLinearGradient(0, 0, 0, h); r.addColorStop(0, '#1c0f3d'); r.addColorStop(1, '#4b1c4e'); g.shadowBlur = 0; g.globalAlpha = 1; g.fillStyle = r; g.fillRect(0, 0, w, h);
-  g.fillStyle = '#ffe9b8'; for (let i = 0; i < 46; i++) { g.globalAlpha = .25 + (i * 37 % 50) / 90; g.beginPath(); g.arc(i * 211 % w, i * 127 % h, 1 + i % 3, 0, 7); g.fill(); } g.globalAlpha = 1; draw(g, w, h); t.needsUpdate = true;
+  draw(g, w, h); t.needsUpdate = true;
 }
 const words = (g, s, x, y, f, c, al = 'center') => { g.font = f; g.fillStyle = c; g.textAlign = al; g.textBaseline = 'alphabetic'; const k = Math.min(1, (al === 'center' ? 880 : 740) / g.measureText(s).width); if (k < 1) g.font = f.replace(/(\d+)px/, (_, n) => Math.floor(n * k) + 'px'); g.fillText(s, x, y); };
 const heartAt = (g, x, y, k, c, fill) => { g.save(); g.translate(x, y); g.scale(k, k); g.beginPath(); g.moveTo(0, 14); g.bezierCurveTo(-24, -3, -13, -19, 0, -7); g.bezierCurveTo(13, -19, 24, -3, 0, 14); g.lineWidth = 3; g.strokeStyle = g.fillStyle = c; fill ? g.fill() : g.stroke(); g.restore(); };
