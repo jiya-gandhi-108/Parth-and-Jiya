@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Parth & Jiya step into 2027</title>
+<meta name="claude:search" content="An interactive 3D animated love story for New Year 2027. Two chibi characters walk across a glowing night island, ride a swing and a ferris wheel, manifest a list of 2027 dates on a big screen, dance, make up after a fight, surprise each other with a flower proposal, read a letter and take photo booth polaroids that open into a memory wall of real photos.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Kalam:wght@400;700&family=Yellowtail&display=swap">
+<style>
+:root{--rose:#ff86ab;--gold:#ffd27a;--ink:#24123a;--night:#150b33;--paper:#fff8ec}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:#fff;color-scheme:dark;font:600 17px/1.45 "Baloo 2",system-ui,sans-serif;overflow:hidden;height:100vh;height:100dvh}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+button{font:inherit;color:var(--ink);background:var(--rose);border:0;border-radius:99px;min-height:48px;padding:10px 26px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.45);transition:transform .15s,background .15s}
+button:hover{background:#ffa3c0}button:active{transform:scale(.95)}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.ui *,.ui *::before,.ui *::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-label="Animated story of Parth and Jiya"></canvas>
+<div class="ui">
+
+<style>
+#bars{display:none}#bars.on{display:block;position:fixed;inset:0;z-index:2;pointer-events:none;border-style:solid;border-color:#12082c;border-width:var(--top) 0 var(--bot)}
+#hud{position:fixed;top:8px;right:14px;display:flex;gap:8px;z-index:20}
+#hud button{background:rgba(20,10,45,.7);color:#fff;padding:8px 16px;min-height:44px;font-size:15px}
+#menu{position:fixed;top:58px;right:14px;z-index:21;background:#1d1040;border-radius:18px;padding:8px;display:grid;box-shadow:0 16px 44px rgba(0,0,0,.6);max-height:70vh;overflow:auto}
+#menu button{background:none;color:#fff;text-align:left;box-shadow:none;border-radius:12px;min-height:44px;padding:8px 16px;font-size:16px}
+#menu button:hover{background:rgba(255,255,255,.12)}
+#cloud{position:fixed;left:0;top:0;z-index:5;pointer-events:none;width:max-content;max-width:min(400px,78vw);filter:drop-shadow(0 8px 14px rgba(0,0,0,.45));opacity:0}
+#cloud.on{opacity:1}
+#cloud .puff{position:relative;background:#fff;color:var(--ink);border-radius:34px;padding:13px 24px 14px;font-size:19px;line-height:1.25;text-align:center}
+#cloud.on .puff{animation:pop .35s cubic-bezier(.3,1.7,.5,1)}
+#cloud i{position:absolute;background:#fff;border-radius:50%;z-index:-1}
+#cloud i:nth-child(1){width:54px;height:44px;left:8%;top:-17px}
+#cloud i:nth-child(2){width:74px;height:58px;left:34%;top:-24px}
+#cloud i:nth-child(3){width:52px;height:42px;right:10%;top:-15px}
+#cloud i:nth-child(4){width:58px;height:42px;left:16%;bottom:-13px}
+#cloud i:nth-child(5){width:64px;height:44px;right:14%;bottom:-14px}
+#cloud .t1,#cloud .t2{position:absolute;background:#fff;border-radius:50%;left:var(--tx,50%)}
+#cloud .t1{width:17px;height:14px;bottom:-31px;margin-left:-9px}#cloud .t2{width:9px;height:8px;bottom:-44px;margin-left:-4px}
+#cloud b{display:block;font-size:14px;font-weight:700;color:#b32a5e;line-height:1.1}
+#cloud.mad .puff,#cloud.mad i,#cloud.mad .t1,#cloud.mad .t2{background:#ffdad4}
+@keyframes pop{from{transform:scale(.4)}to{transform:none}}
+#act{position:fixed;left:0;right:0;bottom:0;height:var(--bot);z-index:10;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-content:center;align-items:center;padding:0 clamp(98px,17vw,250px)}
+#act button{font-size:19px;font-weight:700;animation:pop .4s cubic-bezier(.3,1.7,.5,1),breathe 1.8s .4s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.05)}}
+#hint{position:fixed;left:270px;right:270px;top:0;line-height:60px;text-align:center;z-index:6;pointer-events:none;font-size:22px;font-weight:700;text-shadow:0 2px 14px #000,0 1px 3px #000;opacity:0;transition:opacity .5s;text-wrap:balance}
+#hint.on{opacity:1}
+@media(max-width:700px){#cloud .puff{font-size:17px;padding:11px 18px 12px}#cloud.big .puff{font-size:19px}#hint{left:12px;right:12px;top:66px;line-height:1.2;font-size:18px}#act button{font-size:16px;padding:8px 14px}}
+#sticks{position:fixed;inset:0;z-index:26;pointer-events:none;overflow:hidden}
+#sticks img{position:absolute;bottom:8px;height:calc(var(--bot) - 16px);width:clamp(84px,15vw,200px);object-fit:contain;animation:stick .55s cubic-bezier(.3,1.9,.5,1),wiggle 2.2s .55s ease-in-out infinite;transition:opacity .35s,transform .35s}
+#sticks .l{left:max(6px,2.5vw)}#sticks .r{right:max(6px,2.5vw)}
+#sticks img.bye{opacity:0;transform:scale(.3) rotate(30deg)}
+@keyframes stick{from{transform:scale(0) rotate(-50deg)}}@keyframes wiggle{50%{transform:rotate(4deg) scale(.95)}}
+#cloud.big .puff{font-size:23px}#cloud.soft .puff{font-style:italic;color:#8a2550}#cloud .puff span{overflow-wrap:anywhere}#cloud u{text-decoration:none;color:transparent}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:30}
+#count{position:fixed;left:0;right:0;bottom:0;height:var(--bot);display:grid;place-items:center;line-height:1;font-size:96px;color:var(--gold);font-weight:800;z-index:9;pointer-events:none;text-shadow:0 8px 30px rgba(0,0,0,.7)}
+</style>
+<div id="bars"></div>
+<div id="cloud" aria-live="polite"><i></i><i></i><i></i><i></i><i></i><span class="t1"></span><span class="t2"></span><div class="puff"><b></b><span></span></div></div>
+<div id="sticks" aria-hidden="true"></div>
+<div id="hint" aria-live="polite"></div>
+<div id="act"></div>
+<div id="count" hidden></div>
+<div id="hud" hidden><button id="bMenu" aria-expanded="false">Chapters</button><button id="bSound">Sound on</button></div>
+<div id="menu" hidden></div>
+<div id="flash"></div>
+
+<style>
+#start{position:fixed;inset:0;z-index:40;display:grid;align-content:end;justify-items:center;text-align:center;padding:0 20px max(40px,9vh);background:linear-gradient(rgba(14,6,38,.1) 35%,rgba(14,6,38,.86));transition:opacity .9s}
+#start.off{opacity:0;pointer-events:none}
+#start h1{font:400 clamp(52px,11vw,116px)/1 Yellowtail,cursive;margin:0;text-shadow:0 6px 28px rgba(0,0,0,.65)}
+#start p{margin:10px 0 22px;font-size:clamp(17px,2.4vw,22px);max-width:32ch;text-shadow:0 2px 10px #000}
+#start button{font-size:21px;font-weight:700;padding:13px 38px}
+#start small{margin-top:14px;font-size:14px;font-weight:500}
+</style>
+<div id="start"><h1>Parth &amp; Jiya</h1><p>Together since 9 February 2026. Next stop: 2027.</p><button id="go" disabled>Setting the island up…</button><small>Best with sound on. Tap to skip a line.</small></div>
+
+<style>
+.over{position:fixed;inset:0;z-index:25;background:rgba(10,4,28,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:grid;place-items:safe center;padding:20px;overflow:auto;animation:fade .7s}
+@keyframes fade{from{opacity:0}}
+#letter{inset:0 0 var(--bot)}
+#letter .sheet{position:relative;width:min(560px,100%);background:var(--paper);color:#3b2436;border-radius:6px;padding:clamp(26px,5vw,48px);box-shadow:0 24px 70px rgba(0,0,0,.6);font:400 clamp(18px,2.4vw,21px)/1.6 Kalam,cursive;animation:rise .9s cubic-bezier(.2,.9,.3,1)}
+@keyframes rise{from{transform:translateY(60vh) rotate(-5deg)}}
+#letter .sheet p{margin:0;white-space:pre-wrap;min-height:9em}
+#letter .seal{position:absolute;top:-22px;left:50%;margin-left:-22px;width:44px;height:44px}
+#letter button{display:block;margin:22px auto 0;font-family:"Baloo 2",sans-serif;font-size:18px;font-weight:700}
+.pola{background:#fffdf7;color:#3b2436;padding:12px 12px 0;border-radius:3px;box-shadow:0 14px 40px rgba(0,0,0,.55);font:700 19px/1.2 Kalam,cursive;text-align:center}
+.pola img{display:block;width:100%}
+.pola span{display:block;padding:11px 4px 14px}
+#prints .in{display:grid;justify-items:center;gap:26px;width:min(1100px,100%)}
+#prints .row{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+#prints .row .pola{width:min(230px,40vw);transform:rotate(var(--r));animation:drop .8s backwards cubic-bezier(.2,1.2,.4,1);animation-delay:var(--d)}
+#prints .row img{aspect-ratio:1;object-fit:cover;animation:develop 3s backwards;animation-delay:var(--d)}
+@keyframes drop{from{transform:translateY(-70vh) rotate(20deg)}}
+@keyframes develop{0%,20%{filter:brightness(.12) sepia(1)}60%{filter:brightness(.75) sepia(.6) saturate(.5)}}
+#first .in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);width:min(1180px,100%);gap:clamp(24px,5vw,64px);align-items:center}
+#first .pola{animation:zoom 2.4s cubic-bezier(.3,.9,.3,1);transform:rotate(-2.5deg)}
+#first .pola img{width:100%;animation:develop 3.6s}
+@keyframes zoom{from{transform:scale(.18) rotate(14deg)}}
+#first h2{font:400 clamp(40px,5.4vw,64px)/1.05 Yellowtail,cursive;margin:0 0 14px}
+#first p{margin:0 0 14px;font-size:clamp(17px,2vw,20px);font-weight:500;animation:fade 1.6s 1.8s backwards}
+#first p+p{animation-delay:3.4s}#first p+p+p{animation-delay:5s}
+#first button{margin-top:8px;animation:fade 1s 6s backwards}
+@media(max-width:700px){#letter{padding:26px 14px 10px}#letter .sheet{padding:26px 20px 18px;font-size:16.5px;line-height:1.42}#letter button{margin-top:12px}}
+@media(max-width:760px){#first .in{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:22px}}
+</style>
+<div id="letter" class="over" hidden><div class="sheet"><svg class="seal" viewBox="0 0 44 44"><circle cx="22" cy="22" r="21" fill="#b3203f"/><path d="M22 33C8 24 11 13 17 13c3 0 5 3 5 4 0-1 2-4 5-4 6 0 9 11-5 20z" fill="#ffd6dc"/></svg><p id="ltext"></p><button id="lclose">Fold it and keep it</button></div></div>
+<div id="prints" class="over" hidden><div class="in"><div class="row"></div><button id="pzoom">Look closer</button></div></div>
+<div id="first" class="over" hidden><div class="in"><div class="pola"><img alt="The first picture of Parth and Jiya together"><span>Our first picture</span></div>
+<div><h2>This was our first picture.</h2><p>Look how much everything has turned out to be.</p><p>We have faced so many hard days and so many good days, and we have made such beautiful memories in between.</p><p>And in every single one of them, it was you and me.</p><button id="fwall">Open our memory wall</button></div></div></div>
+
+<style>
+#wall{z-index:27;display:block;padding:0;background:#5b2f3c;backdrop-filter:none;-webkit-backdrop-filter:none}
+#wall::before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 50% 0,rgba(255,205,130,.38),transparent 60%),repeating-linear-gradient(90deg,#4a2431 0 2px,#5f3240 2px 118px);z-index:-1}
+#wall header{text-align:center;padding:44px 20px 8px}
+#wall h2{font:400 clamp(44px,8vw,84px)/1 Yellowtail,cursive;margin:0;text-shadow:0 5px 20px rgba(0,0,0,.5)}
+#wall header p{margin:8px 0 0;font-size:18px}
+#lights{display:block;width:100%;height:56px}
+#pics{columns:5 190px;column-gap:20px;max-width:1240px;margin:0 auto;padding:18px 20px 30px}
+#pics button{display:block;width:100%;break-inside:avoid;margin:0 0 24px;padding:9px 9px 30px;border-radius:3px;background:#fffdf7;transform:rotate(var(--r));box-shadow:0 10px 26px rgba(0,0,0,.5);position:relative}
+#pics button::before{content:"";position:absolute;top:-7px;left:50%;width:15px;height:15px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb3a8,#c4283c 60%);box-shadow:0 4px 5px rgba(0,0,0,.5);z-index:1}
+#pics button:hover{transform:rotate(0) scale(1.04)}
+#pics img{display:block;width:100%}
+@media(max-width:480px){#pics{columns:2;column-gap:12px;padding:14px 12px 24px}#pics button{padding:6px 6px 20px;margin-bottom:18px}}
+#wall footer{position:sticky;bottom:0;text-align:center;padding:16px;background:#12082c;padding-bottom:max(16px,env(safe-area-inset-bottom));z-index:3}
+#light{z-index:35;background:rgba(8,3,22,.86);cursor:zoom-out}
+#light img{max-width:92vw;max-height:78vh;border:10px solid #fffdf7;border-bottom-width:34px;box-shadow:0 24px 70px #000;display:block}
+#light div{display:flex;gap:12px;justify-content:center;margin-top:18px}
+#end{position:fixed;inset:0;z-index:8;pointer-events:none;text-align:center;padding:calc(var(--top) + 10px) 20px 0}
+#end h2{font-size:clamp(34px,min(6vw,9vh),68px);font-weight:800;line-height:1;margin:0;text-shadow:0 6px 30px rgba(0,0,0,.7);animation:pop .9s cubic-bezier(.3,1.6,.5,1)}
+#end p{font:400 clamp(26px,min(4vw,6vh),42px)/1.1 Yellowtail,cursive;margin:4px 0 0;color:var(--gold);text-shadow:0 4px 18px #000}
+#end small{display:block;margin-top:4px;font-size:18px;text-shadow:0 2px 10px #000}
+</style>
+<div id="wall" class="over" hidden><svg id="lights" viewBox="0 0 1200 56" preserveAspectRatio="none"></svg><header><h2>Our memory wall</h2><p>30 little pieces of 2026. Tap one to hold it closer.</p></header><div id="pics"></div><footer><button id="wclose">Now, step into 2027</button></footer></div>
+<div id="light" class="over" hidden><figure style="margin:0"><img alt="A photo of Parth and Jiya"><div><button id="lprev">Previous</button><button id="lnext">Next</button><button id="lx">Close</button></div></figure></div>
+<div id="end" hidden><h2>Happy New Year 2027</h2><p>Gadhedu &amp; Snorlax</p><small id="days"></small></div>
+</div>
+
+<script src="three.min.js"></script>
+<script src="photos.js"></script>
+<script src="stickers.js"></script>
+<script src="sound.js"></script>
+<script src="cast.js"></script>
+<script>
+// The signs are painted with these fonts, so wait for them (4 seconds at most) before building the island.
+Promise.race([Promise.all(['110px Yellowtail','600 40px "Baloo 2"','800 100px "Baloo 2"'].map(f=>document.fonts.load(f))).catch(()=>{}),new Promise(r=>setTimeout(r,4000))]).then(()=>{
+  const add=(a,...rest)=>{const s=document.createElement('script');s.src=a;s.onload=()=>rest.length&&add(...rest);document.body.append(s)};add('world.js','story.js');
+});
+</script>
+</body>
+</html>
